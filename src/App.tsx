@@ -10,9 +10,11 @@ import { Snowfall } from './components/Snowfall';
 import { LiftLines } from './components/LiftLines';
 import { WeatherPanel } from './components/WeatherPanel';
 import { LiftPanel } from './components/LiftPanel';
+import { RescueStationPanel } from './components/RescueStationPanel';
 import { TrailInfoCard } from './components/TrailInfoCard';
 import { BottomBar } from './components/BottomBar';
 import { FPVController } from './components/FPVController';
+import { RescueStations } from './components/RescueStations';
 import { trails, Trail } from './data/trails';
 
 export default function App() {
@@ -94,6 +96,7 @@ export default function App() {
           onTrailClick={handleTrailClick}
         />
         <LiftLines />
+        <RescueStations />
         <Snowfall />
 
         {fpvActive && fpvTrail && (
@@ -119,6 +122,7 @@ export default function App() {
 
       <WeatherPanel />
       <LiftPanel />
+      <RescueStationPanel />
       {selectedTrail && (
         <TrailInfoCard
           trail={selectedTrail}
