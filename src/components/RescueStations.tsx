@@ -89,7 +89,6 @@ export function RescueStations() {
     <group>
       {stations.map((station) => {
         const { worldPosition, colors } = station;
-        const baseY = worldPosition[1] + 0.6;
 
         return (
           <group key={station.id} position={[worldPosition[0], worldPosition[1], worldPosition[2]]}>
@@ -100,56 +99,98 @@ export function RescueStations() {
             </mesh>
 
             {/* 主体建筑 */}
-            <mesh position={[0, 0.7, 0]} castShadow receiveShadow>
-              <boxGeometry args={[1.2, 1, 1]} />
+            <mesh position={[0, 0.8, 0]} castShadow receiveShadow>
+              <boxGeometry args={[1.2, 1.2, 1]} />
               <meshStandardMaterial color={colors.baseColor} roughness={0.6} />
             </mesh>
 
-            {/* 屋顶 */}
-            <mesh position={[0, 1.4, 0]} castShadow>
-              <coneGeometry args={[0.9, 0.5, 4]} />
+            {/* 屋顶 - 用多个盒体拼接成人字形 */}
+            <mesh position={[-0.3, 1.65, 0]} rotation={[0, 0, Math.PI / 4]} castShadow>
+              <boxGeometry args={[0.9, 0.12, 1.05]} />
               <meshStandardMaterial color={colors.roofColor} roughness={0.7} />
+            </mesh>
+            <mesh position={[0.3, 1.65, 0]} rotation={[0, 0, -Math.PI / 4]} castShadow>
+              <boxGeometry args={[0.9, 0.12, 1.05]} />
+              <meshStandardMaterial color={colors.roofColor} roughness={0.7} />
+            </mesh>
+            {/* 屋顶顶部横梁 */}
+            <mesh position={[0, 1.78, 0]} castShadow>
+              <boxGeometry args={[0.15, 0.1, 1.05]} />
+              <meshStandardMaterial color={colors.accentColor} roughness={0.7} />
             </mesh>
 
             {/* 红十字 - 竖条 */}
-            <mesh position={[0, 0.7, 0.51]}>
-              <boxGeometry args={[0.2, 0.5, 0.03]} />
+            <mesh position={[0, 0.85, 0.51]}>
+              <boxGeometry args={[0.22, 0.55, 0.04]} />
               <meshStandardMaterial color={colors.crossColor} roughness={0.5} />
             </mesh>
 
             {/* 红十字 - 横条 */}
-            <mesh position={[0, 0.7, 0.51]}>
-              <boxGeometry args={[0.5, 0.2, 0.03]} />
+            <mesh position={[0, 0.85, 0.51]}>
+              <boxGeometry args={[0.55, 0.22, 0.04]} />
               <meshStandardMaterial color={colors.crossColor} roughness={0.5} />
             </mesh>
 
+            {/* 红十字边框效果（稍大的深色盒体在后面） */}
+            <mesh position={[0, 0.85, 0.505]}>
+              <boxGeometry args={[0.26, 0.59, 0.02]} />
+              <meshStandardMaterial color="#8b0000" roughness={0.6} />
+            </mesh>
+            <mesh position={[0, 0.85, 0.505]}>
+              <boxGeometry args={[0.59, 0.26, 0.02]} />
+              <meshStandardMaterial color="#8b0000" roughness={0.6} />
+            </mesh>
+
             {/* 门 */}
-            <mesh position={[0.35, 0.35, 0.51]}>
-              <boxGeometry args={[0.25, 0.4, 0.02]} />
+            <mesh position={[0.4, 0.45, 0.51]}>
+              <boxGeometry args={[0.28, 0.5, 0.03]} />
               <meshStandardMaterial color={colors.accentColor} roughness={0.8} />
             </mesh>
-
-            {/* 天线 */}
-            <mesh position={[0.4, 1.75, 0]} castShadow>
-              <cylinderGeometry args={[0.02, 0.02, 0.4, 6]} />
-              <meshStandardMaterial color="#34495e" metalness={0.6} roughness={0.4} />
+            {/* 门把手 */}
+            <mesh position={[0.28, 0.45, 0.53]}>
+              <boxGeometry args={[0.04, 0.04, 0.02]} />
+              <meshStandardMaterial color="#f1c40f" metalness={0.5} roughness={0.3} />
             </mesh>
 
-            {/* 天线顶部信号灯 */}
+            {/* 天线 - 用细盒体 */}
+            <mesh position={[0.45, 2.05, 0]} castShadow>
+              <boxGeometry args={[0.04, 0.5, 0.04]} />
+              <meshStandardMaterial color="#34495e" metalness={0.5} roughness={0.4} />
+            </mesh>
+            {/* 天线底座 */}
+            <mesh position={[0.45, 1.8, 0]} castShadow>
+              <boxGeometry args={[0.1, 0.06, 0.1]} />
+              <meshStandardMaterial color="#2c3e50" metalness={0.4} roughness={0.5} />
+            </mesh>
+
+            {/* 天线顶部信号灯 - 用盒体代替球体 */}
             {station.status === 'active' && (
-              <mesh position={[0.4, 1.98, 0]}>
-                <sphereGeometry args={[0.05, 8, 8]} />
-                <meshStandardMaterial
-                  color="#e74c3c"
-                  emissive="#e74c3c"
-                  emissiveIntensity={0.8}
-                />
-              </mesh>
+              <group position={[0.45, 2.32, 0]}>
+                <mesh>
+                  <boxGeometry args={[0.08, 0.08, 0.08]} />
+                  <meshStandardMaterial
+                    color="#e74c3c"
+                    emissive="#e74c3c"
+                    emissiveIntensity={0.9}
+                  />
+                </mesh>
+                {/* 信号灯光晕效果 */}
+                <mesh position={[0, 0, 0]}>
+                  <boxGeometry args={[0.12, 0.04, 0.12]} />
+                  <meshStandardMaterial
+                    color="#ff6b6b"
+                    emissive="#ff6b6b"
+                    emissiveIntensity={0.4}
+                    transparent
+                    opacity={0.6}
+                  />
+                </mesh>
+              </group>
             )}
 
-            {/* 侧面窗户 */}
-            <mesh position={[-0.61, 0.7, 0]}>
-              <boxGeometry args={[0.02, 0.25, 0.3]} />
+            {/* 侧面窗户 - 左侧 */}
+            <mesh position={[-0.61, 1.0, 0]}>
+              <boxGeometry args={[0.02, 0.28, 0.3]} />
               <meshStandardMaterial
                 color="#87ceeb"
                 emissive="#87ceeb"
@@ -158,25 +199,57 @@ export function RescueStations() {
                 opacity={0.8}
               />
             </mesh>
-            <mesh position={[0.61, 0.7, 0]}>
-              <boxGeometry args={[0.02, 0.25, 0.3]} />
-              <meshStandardMaterial
-                color="#87ceeb"
-                emissive="#87ceeb"
-                emissiveIntensity={0.15}
-                transparent
-                opacity={0.8}
-              />
+            {/* 左侧窗户窗框 */}
+            <mesh position={[-0.60, 1.0, 0]}>
+              <boxGeometry args={[0.01, 0.32, 0.02]} />
+              <meshStandardMaterial color="#2c3e50" />
+            </mesh>
+            <mesh position={[-0.60, 1.0, 0]}>
+              <boxGeometry args={[0.01, 0.02, 0.34]} />
+              <meshStandardMaterial color="#2c3e50" />
             </mesh>
 
-            {/* 急救箱标识（小盒子在旁边） */}
-            <mesh position={[-0.8, 0.25, 0.2]} castShadow>
-              <boxGeometry args={[0.25, 0.18, 0.15]} />
+            {/* 侧面窗户 - 右侧 */}
+            <mesh position={[0.61, 1.0, 0]}>
+              <boxGeometry args={[0.02, 0.28, 0.3]} />
+              <meshStandardMaterial
+                color="#87ceeb"
+                emissive="#87ceeb"
+                emissiveIntensity={0.15}
+                transparent
+                opacity={0.8}
+              />
+            </mesh>
+            {/* 右侧窗户窗框 */}
+            <mesh position={[0.60, 1.0, 0]}>
+              <boxGeometry args={[0.01, 0.32, 0.02]} />
+              <meshStandardMaterial color="#2c3e50" />
+            </mesh>
+            <mesh position={[0.60, 1.0, 0]}>
+              <boxGeometry args={[0.01, 0.02, 0.34]} />
+              <meshStandardMaterial color="#2c3e50" />
+            </mesh>
+
+            {/* 急救箱（建筑旁边） */}
+            <mesh position={[-0.85, 0.28, 0.2]} castShadow>
+              <boxGeometry args={[0.3, 0.22, 0.18]} />
               <meshStandardMaterial color={colors.baseColor} roughness={0.7} />
             </mesh>
-            <mesh position={[-0.8, 0.25, 0.28]}>
-              <boxGeometry args={[0.08, 0.08, 0.02]} />
+            {/* 急救箱红十字 - 竖条 */}
+            <mesh position={[-0.85, 0.28, 0.3]}>
+              <boxGeometry args={[0.06, 0.14, 0.02]} />
               <meshStandardMaterial color={colors.crossColor} />
+            </mesh>
+            {/* 急救箱红十字 - 横条 */}
+            <mesh position={[-0.85, 0.28, 0.3]}>
+              <boxGeometry args={[0.14, 0.06, 0.02]} />
+              <meshStandardMaterial color={colors.crossColor} />
+            </mesh>
+
+            {/* 建筑正面上方小标识牌 */}
+            <mesh position={[0, 1.35, 0.51]}>
+              <boxGeometry args={[0.4, 0.12, 0.02]} />
+              <meshStandardMaterial color={colors.accentColor} roughness={0.6} />
             </mesh>
           </group>
         );
